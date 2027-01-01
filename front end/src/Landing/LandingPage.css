@@ -1462,8 +1462,11 @@ a.landing-contact-value:hover {
 .landing-scene-pill { position: absolute; z-index: 1; top: 8px; width: 46px; height: 20px; border-radius: 20px; background: linear-gradient(90deg,#08b5aa 50%,#fff 50%); box-shadow: 0 10px 18px #23495a24; transform: rotate(-32deg); pointer-events: none; }
 .landing-scene-pill-one { left: 16%; }.landing-scene-pill-two { right: 168px; top: 10px; transform: rotate(24deg); }
 .landing-scene-shield { position: absolute; z-index: 1; top: 2px; right: 44%; display: grid; width: 44px; height: 50px; place-items: center; clip-path: polygon(50% 0,100% 22%,88% 80%,50% 100%,12% 80%,0 22%); background: #00a89e; color: white; font-size: 26px; font-weight: 800; pointer-events: none; }
-.landing-footer-brand > div { display: flex; flex-direction: column; gap: 2px; }
-.landing-footer-desc { display: block; font-size: 12px; font-weight: 500; color: #475569; }
+.landing-footer-brand-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.landing-footer-name { display: block; color: var(--theme-primary-dark); font-size: 22px; line-height: 1.1; font-weight: 850; }
+.landing-footer-product { display: block; color: #64748b; font-size: 11.5px; line-height: 1.35; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.landing-footer-tagline { display: block; margin-top: 5px; color: var(--theme-primary-dark); font-size: 15px; line-height: 1.35; font-weight: 800; }
+.landing-footer-desc { display: block; max-width: 310px; color: #475569; font-size: 12.5px; line-height: 1.55; font-weight: 500; }
 .landing-footer-copyright { display: block; font-size: 11.5px; font-weight: 500; color: #64748b; }
 .landing-footer-topic-list { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; list-style: none; margin: 0; padding: 0; }
 .landing-footer-topic-list a { color: #475569; font-size: 13px; font-weight: 650; text-decoration: none; transition: color 0.2s ease; }

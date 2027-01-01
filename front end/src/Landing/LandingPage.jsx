@@ -486,11 +486,13 @@ function LandingPage() {
               <span className="landing-brand-mark-small">
                 <BrandLogo size={18} />
               </span>
-              <div>
-                <strong>{branding?.footerBrandName || branding?.appFullName || appName}</strong>
-                {branding?.footerDescription ? (
-                  <span className="landing-footer-desc">{branding.footerDescription}</span>
-                ) : null}
+              <div className="landing-footer-brand-copy">
+                <strong className="landing-footer-name">Pulseleef</strong>
+                <span className="landing-footer-product">Clinical Management System</span>
+                <strong className="landing-footer-tagline">Smarter Healthcare. Better Connected.</strong>
+                <span className="landing-footer-desc">
+                  Bringing healthcare teams, clinical workflows, and patient services together on one platform.
+                </span>
               </div>
             </div>
 

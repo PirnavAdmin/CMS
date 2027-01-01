@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "../../../components/superadmin/Header";
 import PasswordField from "../../../components/PasswordField";
 import PaymentAdministration from "../../../components/payments/PaymentAdministration";
+import { useToast } from "../../../components/ToastProvider";
 import BrandingSettingsTab from "./BrandingSettingsTab";
 import {
   fetchSettings,
@@ -140,6 +141,7 @@ const fieldsBySection = {
 
 function Settings() {
   const { appName: currentAppName } = useAppBranding();
+  const toast = useToast();
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const [settings, setSettings] = useState(defaultSettings);
   const [loading, setLoading] = useState(true);
@@ -271,9 +273,16 @@ function Settings() {
       cacheGlobalSettings(nextSettings);
       if (appName) setAppBrandingName(appName);
       setSuccess(`${activeTab} saved and applied system-wide.`);
+      if (activeSection === "general") {
+        toast.success("Website contact information saved successfully.");
+      }
       setTimeout(() => setSuccess(""), 3000);
     } catch (requestError) {
-      setError(requestError.message || "Unable to save settings.");
+      const message = requestError.message || "Unable to save settings.";
+      setError(message);
+      if (activeSection === "general") {
+        toast.error(`Website contact information could not be saved. ${message}`);
+      }
     } finally {
       setSaving(false);
     }
